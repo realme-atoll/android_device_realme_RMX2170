@@ -8,6 +8,7 @@ PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/lineage_RMX2170.mk \
     $(LOCAL_DIR)/evolution_RMX2170.mk \
     $(LOCAL_DIR)/crdroid_RMX2170.mk \
+    $(LOCAL_DIR)/lunaris_RMX2170.mk \
     $(LOCAL_DIR)/custom_RMX2170.mk \
     $(LOCAL_DIR)/derp_RMX2170.mk \
     $(LOCAL_DIR)/aospa_RMX2170.mk
@@ -22,6 +23,9 @@ COMMON_LUNCH_CHOICES := \
     crdroid_RMX2170-user \
     crdroid_RMX2170-userdebug \
     crdroid_RMX2170-eng \
+    lunaris_RMX2170-user \
+    lunaris_RMX2170-userdebug \
+    lunaris_RMX2170-eng \
     custom_RMX2170-user \
     custom_RMX2170-userdebug \
     custom_RMX2170-eng \
