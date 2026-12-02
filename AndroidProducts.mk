@@ -5,9 +5,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_RMX2170.mk
+    $(LOCAL_DIR)/aosp_RMX2170.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_RMX2170-user \
-    lineage_RMX2170-userdebug \
-    lineage_RMX2170-eng
+    aosp_RMX2170-user \
+    aosp_RMX2170-userdebug \
+    aosp_RMX2170-eng
