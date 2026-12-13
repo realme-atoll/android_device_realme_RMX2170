@@ -5,9 +5,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/aosp_RMX2170.mk
+    $(LOCAL_DIR)/custom_RMX2170.mk
 
 COMMON_LUNCH_CHOICES := \
-    aosp_RMX2170-user \
-    aosp_RMX2170-userdebug \
-    aosp_RMX2170-eng
+    custom_RMX2170-user \
+    custom_RMX2170-userdebug \
+    custom_RMX2170-eng
