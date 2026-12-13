@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lunaris_device_message">realme 7 Pro</string>
+    <string name="lunaris_processor_code_message">Qualcomm Snapdragon 720G</string>
+    <string name="lunaris_battery_type_message">4500 mAh</string>
+    <string name="lunaris_screen_message">6.4-inch FHD+ Super AMOLED, 60Hz</string>
+</resources>
