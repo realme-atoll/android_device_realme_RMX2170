@@ -10,8 +10,10 @@ $(call inherit-product, device/realme/RMX2170/device.mk)
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 
+$(call inherit-product, vendor/aospa/target/product/aospa-target.mk)
+
 # Device identifier
-PRODUCT_NAME := aosp_RMX2170
+PRODUCT_NAME := aospa_RMX2170
 PRODUCT_DEVICE := RMX2170
 PRODUCT_BRAND := realme
 PRODUCT_MODEL := realme 7 Pro
@@ -29,3 +31,6 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=RMX2170 \
     SystemDevice=RMX2170 \
     SystemName=RMX2170
+
+# ROM-specific resource overlays.
+DEVICE_PACKAGE_OVERLAYS += device/realme/RMX2170/overlay-aospa
