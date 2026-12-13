@@ -28,6 +28,9 @@
          black in software. -->
     <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
 
+    <!-- Peak refresh rate supported by the built-in display. -->
+    <integer name="config_defaultPeakRefreshRate">61</integer>
+
     <!-- The properties of a UDFPS sensor in pixels, in the order listed below: -->
     <integer-array name="config_udfps_sensor_props" translatable="false" >
         <item>540</item>
