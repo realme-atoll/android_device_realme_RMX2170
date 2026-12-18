@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+         RMX2170 logical cameras (CameraHWConfiguration.config, NumOfLogicalCamera = 7):
+           0: 64MP Main (IMX682)
+           1: 32MP Front (OV32A1Q)
+           2: 8MP Ultrawide (HI846)
+           3: 2MP Mono/Depth (OV02B1B)
+           4: 2MP Macro (GC02K0)
+           5: Rear Main+UW RTB composite (IMX682 + HI846)
+           6: Rear Main+Mono RTB composite (IMX682 + OV02B1B)
+         Ignore mono depth (3) and composite RTB cameras (5, 6).
+    -->
+    <string-array name="config_ignoredAuxCameraIds">
+        <item>3</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+</resources>

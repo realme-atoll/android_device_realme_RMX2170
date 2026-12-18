@@ -10,6 +10,11 @@ $(call inherit-product, device/realme/sm7125-common/common.mk)
 # Inherit proprietary targets
 $(call inherit-product-if-exists, vendor/realme/RMX2170/RMX2170-vendor.mk)
 
+# Media profiles are device-specific because public camera IDs map to
+# different sensors on each RMX variant.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/media/media_profiles_vendor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
