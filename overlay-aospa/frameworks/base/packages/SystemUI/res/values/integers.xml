@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The Realme Atoll Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Place the volume dialog on the left, beside the hardware volume buttons. -->
+    <integer name="volume_dialog_gravity">19</integer>
+</resources>
