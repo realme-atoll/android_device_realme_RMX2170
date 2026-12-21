@@ -10,8 +10,10 @@ $(call inherit-product, device/realme/RMX2170/device.mk)
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+
 # Device identifier
-PRODUCT_NAME := aosp_RMX2170
+PRODUCT_NAME := lineage_RMX2170
 PRODUCT_DEVICE := RMX2170
 PRODUCT_BRAND := realme
 PRODUCT_MODEL := realme 7 Pro
