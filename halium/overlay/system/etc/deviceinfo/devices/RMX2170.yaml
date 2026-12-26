@@ -22,13 +22,13 @@ RMX2170:
     FlashlightSwitchPath: /sys/class/leds/led:switch_2/brightness
     FlashlightSimpleEnableValue: 255
     FlashlightSimpleDisableValue: 0
-    CollapsedPanelHeight: 140
+    CollapsedPanelHeight: 120
     DisplayCutoutsCollapsed:
-        - 0 0 144 140
-        - 1036 0 44 140
+        - 0 0 144 120
+        - 1036 0 44 120
     DisplayCutoutsCollapsedLight:
-        - 0 0 144 140
-        - 1036 0 44 140
+        - 0 0 144 120
+        - 1036 0 44 120
     DisplayCutoutsExpanded:
         - 0 0 144 150
         - 1036 0 44 150
