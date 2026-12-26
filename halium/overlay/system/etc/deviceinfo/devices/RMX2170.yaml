@@ -22,13 +22,17 @@ RMX2170:
     FlashlightSwitchPath: /sys/class/leds/led:switch_2/brightness
     FlashlightSimpleEnableValue: 255
     FlashlightSimpleDisableValue: 0
-    CollapsedPanelHeight: 108
+    CollapsedPanelHeight: 140
     DisplayCutoutsCollapsed:
-        - 0 0 144 108
-        - 1036 0 44 108
+        - 0 0 144 140
+        - 1036 0 44 140
     DisplayCutoutsCollapsedLight:
-        - 0 0 144 108
-        - 1036 0 44 108
+        - 0 0 144 140
+        - 1036 0 44 140
     DisplayCutoutsExpanded:
         - 0 0 144 150
         - 1036 0 44 150
+    HBMSysfsPath: /sys/kernel/oppo_display/hbm
+    udfpLocationX: 540
+    udfpLocationY: 2197
+    udfpSensorRadius: 97
