@@ -39,9 +39,10 @@ done
 ip rule show 2>/dev/null | grep -q "lookup main" || ip rule add from all lookup main pref 31000 2>/dev/null || true
 ip -6 rule show 2>/dev/null | grep -q "lookup main" || ip -6 rule add from all lookup main pref 31000 2>/dev/null || true
 
-# Fix camera V4L2/media permissions inside the LXC Android container after ueventd settles
-if lxc-info -n android -s 2>/dev/null | grep -q RUNNING; then
-    lxc-attach -n android -- sh -c 'chown system:camera /dev/media* /dev/v4l-subdev* /dev/video* 2>/dev/null; chmod 0660 /dev/media* /dev/v4l-subdev* /dev/video* 2>/dev/null; killall android.hardware.sensors@2.0-service.multihal android.hardware.camera.provider@2.4-service_64 2>/dev/null || true' 2>/dev/null || true
+# Fix camera V4L2/media permissions inside the LXC Android container using explicit /system/bin paths
+if /usr/bin/lxc-info -n android -s 2>/dev/null | grep -q RUNNING; then
+    /usr/bin/lxc-attach -n android -- /system/bin/sh -c '/system/bin/chown system:camera /dev/media* /dev/v4l-subdev* /dev/video[0-9]* 2>/dev/null; /system/bin/chmod 0660 /dev/media* /dev/v4l-subdev* /dev/video[0-9]* 2>/dev/null; /system/bin/killall android.hardware.sensors@2.0-service.multihal android.hardware.camera.provider@2.4-service_64 2>/dev/null || true' || true
+    logger -t rmx2170-subsys "Updated camera /dev perms and reloaded sensor/camera HALs"
 fi
 sleep 2
 systemctl restart sensorfwd 2>/dev/null || true
