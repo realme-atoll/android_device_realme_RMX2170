@@ -1,0 +1,7 @@
+# Keep Qualcomm CamX V4L2/media nodes private to the Android container
+# so host GStreamer (gst-plugin-scan) does not probe/corrupt them via uaccess ACLs
+# before lomiri-camera-app opens the camera (which causes CSLAcquireDeviceHW SIGABRT).
+# Named 72-* to run after 70-uaccess.rules and before 73-seat-late.rules.
+SUBSYSTEM=="video4linux", KERNELS=="soc:qcom,cam*", TAG-="uaccess", OWNER="1000", GROUP="1006", MODE="0660"
+SUBSYSTEM=="media", KERNELS=="soc:qcom,cam*", TAG-="uaccess", OWNER="1000", GROUP="1006", MODE="0660"
+SUBSYSTEM=="media", KERNELS=="cam_sync", TAG-="uaccess", OWNER="1000", GROUP="1006", MODE="0660"

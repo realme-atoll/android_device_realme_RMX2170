@@ -42,11 +42,19 @@ ip -6 rule show 2>/dev/null | grep -q "lookup main" || ip -6 rule add from all l
 # Fix camera V4L2/media permissions inside the LXC Android container using explicit /system/bin paths
 if /usr/bin/lxc-info -n android -s 2>/dev/null | grep -q RUNNING; then
     /usr/bin/lxc-attach -n android -- /system/bin/sh -c '/system/bin/chown system:camera /dev/media* /dev/v4l-subdev* /dev/video[0-9]* 2>/dev/null; /system/bin/chmod 0660 /dev/media* /dev/v4l-subdev* /dev/video[0-9]* 2>/dev/null; /system/bin/killall android.hardware.sensors@2.0-service.multihal android.hardware.camera.provider@2.4-service_64 2>/dev/null || true' || true
+    # Wait for both HALs to respawn before restarting sensorfwd/repowerd
+    for i in $(seq 1 15); do
+        if /usr/bin/lxc-attach -n android -- /system/bin/pidof android.hardware.sensors@2.0-service.multihal >/dev/null 2>&1 && \
+           /usr/bin/lxc-attach -n android -- /system/bin/pidof android.hardware.camera.provider@2.4-service_64 >/dev/null 2>&1; then
+            break
+        fi
+        sleep 1
+    done
     logger -t rmx2170-subsys "Updated camera /dev perms and reloaded sensor/camera HALs"
 fi
-sleep 2
+sleep 3
 systemctl restart sensorfwd 2>/dev/null || true
-sleep 2
+sleep 3
 systemctl restart repowerd 2>/dev/null || true
 if [ -d /run/user/32011 ]; then
     su -s /bin/sh phablet -c 'XDG_RUNTIME_DIR=/run/user/32011 systemctl --user restart pulseaudio' 2>/dev/null || true
