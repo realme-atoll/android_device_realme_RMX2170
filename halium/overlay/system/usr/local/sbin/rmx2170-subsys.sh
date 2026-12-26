@@ -46,6 +46,8 @@ if /usr/bin/lxc-info -n android -s 2>/dev/null | grep -q RUNNING; then
 fi
 sleep 2
 systemctl restart sensorfwd 2>/dev/null || true
+sleep 2
+systemctl restart repowerd 2>/dev/null || true
 if [ -d /run/user/32011 ]; then
     su -s /bin/sh phablet -c 'XDG_RUNTIME_DIR=/run/user/32011 systemctl --user restart pulseaudio' 2>/dev/null || true
 fi

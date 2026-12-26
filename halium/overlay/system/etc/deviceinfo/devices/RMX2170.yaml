@@ -29,5 +29,4 @@ RMX2170:
     DisplayCutoutsCollapsedLight:
         - 0 0 144 108
         - 1036 0 44 108
-    DisplayCutoutsExpanded:
-        - 0 0 144 108
+    DisplayCutoutsExpanded: []
