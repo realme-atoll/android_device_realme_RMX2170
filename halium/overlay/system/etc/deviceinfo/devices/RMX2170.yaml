@@ -17,6 +17,11 @@ RMX2170:
     LomiriInteractiveBlur:
         - false
     OfonoPlugin: binder
+    FlashlightBackend: simple
+    FlashlightSysfsPath: /sys/class/leds/led:torch_0/brightness
+    FlashlightSwitchPath: /sys/class/leds/led:switch_2/brightness
+    FlashlightSimpleEnableValue: 255
+    FlashlightSimpleDisableValue: 0
     CollapsedPanelHeight: 108
     DisplayCutoutsCollapsed:
         - 0 0 144 108

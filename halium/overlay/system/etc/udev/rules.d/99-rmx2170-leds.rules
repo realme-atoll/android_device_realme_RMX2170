@@ -1,0 +1,2 @@
+# Allow ayatana-indicator-power (video group / phablet) to control rear flashlight
+SUBSYSTEM=="leds", KERNEL=="led:torch_0|led:torch_1|led:switch_2", RUN+="/bin/sh -c 'chgrp video /sys/class/leds/%k/brightness && chmod 0664 /sys/class/leds/%k/brightness'"
