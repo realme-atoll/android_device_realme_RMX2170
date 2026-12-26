@@ -1,0 +1,17 @@
+RMX2170:
+    PrettyName: realme 7 Pro
+    DeviceType: phone
+    GridUnit: 21
+    SupportedOrientations:
+        - Portrait
+        - Landscape
+        - InvertedLandscape
+    MirAndroidPlatformClientEglFlush:
+        - "!/usr/bin/unity8,!/usr/bin/lomiri,all"
+    MirAndroidPlatformServerEglSync:
+        - false
+    MirAndroidPlatformServerPartialUpdates:
+        - false
+    LomiriInteractiveBlur:
+        - true
+    OfonoPlugin: binder
