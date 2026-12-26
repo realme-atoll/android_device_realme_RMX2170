@@ -1,0 +1,2 @@
+# Treat external microSD card as removable auto-mounted storage for ciborium/udisks2
+KERNEL=="mmcblk0*", ENV{UDISKS_SYSTEM}="0", ENV{UDISKS_AUTO}="1", ENV{UDISKS_IGNORE}="0"
