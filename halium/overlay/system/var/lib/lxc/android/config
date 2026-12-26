@@ -32,9 +32,24 @@ lxc.mount.entry = proc proc proc nodev,noexec,nosuid 0 0
 lxc.mount.entry = sys sys sysfs nodev,noexec,nosuid 0 0
 lxc.mount.entry = selinuxfs sys/fs/selinux selinuxfs optional 0 0
 
-# Ensure core GPU/ION nodes always have host udev permissions
+# Ensure host device nodes keep host udev (70-android.rules) permissions inside container
 lxc.mount.entry = /dev/ion dev/ion none bind,create=file,optional 0 0
 lxc.mount.entry = /dev/kgsl-3d0 dev/kgsl-3d0 none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/qseecom dev/qseecom none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/smcinvoke dev/smcinvoke none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/adsprpc-smd dev/adsprpc-smd none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/adsprpc-smd-secure dev/adsprpc-smd-secure none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/diag dev/diag none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/ipa dev/ipa none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/wlan dev/wlan none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/btpower dev/btpower none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/subsys_adsp dev/subsys_adsp none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/subsys_cdsp dev/subsys_cdsp none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/subsys_modem dev/subsys_modem none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/subsys_npu dev/subsys_npu none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/subsys_venus dev/subsys_venus none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/subsys_ipa_fws dev/subsys_ipa_fws none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/subsys_a615_zap dev/subsys_a615_zap none bind,create=file,optional 0 0
 
 # Disable Android 11 SurfaceFlinger and bootanimation so Lomiri System Compositor owns HWC2
 lxc.mount.entry = /dev/null system/etc/init/surfaceflinger.rc none bind,optional 0 0
