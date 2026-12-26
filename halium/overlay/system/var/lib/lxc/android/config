@@ -32,21 +32,15 @@ lxc.mount.entry = proc proc proc nodev,noexec,nosuid 0 0
 lxc.mount.entry = sys sys sysfs nodev,noexec,nosuid 0 0
 lxc.mount.entry = selinuxfs sys/fs/selinux selinuxfs optional 0 0
 
-# Bind host device nodes so Android HALs get udev permissions
+# Ensure core GPU/ION nodes always have host udev permissions
 lxc.mount.entry = /dev/ion dev/ion none bind,create=file,optional 0 0
 lxc.mount.entry = /dev/kgsl-3d0 dev/kgsl-3d0 none bind,create=file,optional 0 0
-lxc.mount.entry = /dev/qseecom dev/qseecom none bind,create=file,optional 0 0
-lxc.mount.entry = /dev/adsprpc-smd dev/adsprpc-smd none bind,create=file,optional 0 0
-lxc.mount.entry = /dev/adsprpc-smd-secure dev/adsprpc-smd-secure none bind,create=file,optional 0 0
-lxc.mount.entry = /dev/diag dev/diag none bind,create=file,optional 0 0
 
-# Disable Android 11 SurfaceFlinger so Lomiri System Compositor owns HWC2
+# Disable Android 11 SurfaceFlinger and bootanimation so Lomiri System Compositor owns HWC2
 lxc.mount.entry = /dev/null system/etc/init/surfaceflinger.rc none bind,optional 0 0
+lxc.mount.entry = /dev/null system/etc/init/bootanim.rc none bind,optional 0 0
 
-# Disable crash-looping vendor daemons that burn CPU during UT bring-up
-lxc.mount.entry = /dev/null vendor/etc/init/vendor.qti.adsprpc-service.rc none bind,optional 0 0
-lxc.mount.entry = /dev/null vendor/etc/init/vendor.qti.cdsprpc-service.rc none bind,optional 0 0
-lxc.mount.entry = /dev/null vendor/etc/init/vendor.sensors.sscrpcd.rc none bind,optional 0 0
-lxc.mount.entry = /dev/null vendor/etc/init/android.hardware.keymaster@4.0-service-qti.rc none bind,optional 0 0
-lxc.mount.entry = /dev/null vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc none bind,optional 0 0
-lxc.mount.entry = /dev/null vendor/etc/init/android.hardware.camera.provider@2.4-service_64.rc none bind,optional 0 0
+# Disable Android Java/system crash-loopers not used by Halium
+lxc.mount.entry = /dev/null system/etc/init/hw/init.zygote32.rc none bind,optional 0 0
+lxc.mount.entry = /dev/null system/etc/init/hw/init.zygote64_32.rc none bind,optional 0 0
+lxc.mount.entry = /dev/null system/etc/init/flags_health_check.rc none bind,optional 0 0

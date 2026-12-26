@@ -1,15 +1,21 @@
 #!/bin/sh
-# Enable Wi-Fi (SM7125 / atoll qca_cld3_wlan) after cnss-daemon is running
-# Close inherited fds so systemd does not hang waiting for the background subshell.
+echo -n "/android/vendor/firmware_mnt/image" > /sys/module/firmware_class/parameters/path 2>/dev/null || true
+
+# Wait for cnss-daemon and WLAN FW ready before bringing up qca_cld3_wlan (wlan0).
+# Close inherited fds so systemd does not hang waiting for the background worker.
 (
-    for i in $(seq 1 60); do
-        if [ -e /dev/wlan ] && [ -e /dev/ipa ] && [ "$(getprop init.svc.cnss-daemon 2>/dev/null)" = "running" ]; then
-            sleep 1
-            echo 1 > /dev/ipa 2>/dev/null || true
-            echo ON > /dev/wlan 2>/dev/null || true
+    for i in $(seq 1 90); do
+        if [ -e /sys/class/net/wlan0 ]; then
             exit 0
         fi
-        sleep 0.5
+        if [ -e /dev/wlan ] && [ -e /dev/ipa ] && [ "$(getprop init.svc.cnss-daemon 2>/dev/null)" = "running" ]; then
+            if dmesg 2>/dev/null | grep -q "icnss: WLAN FW is ready"; then
+                echo 1 > /dev/ipa 2>/dev/null || true
+                echo ON > /dev/wlan 2>/dev/null || true
+                sleep 2
+            fi
+        fi
+        sleep 1
     done
 ) </dev/null >/dev/null 2>&1 &
 exit 0
