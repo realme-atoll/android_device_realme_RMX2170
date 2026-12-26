@@ -7,9 +7,11 @@ RMX2170:
         - Landscape
         - InvertedLandscape
     MirAndroidPlatformClientEglFlush:
-        - "!/usr/bin/unity8,!/usr/bin/lomiri,all"
+        - all
     MirAndroidPlatformServerEglSync:
-        - false
+        - true
+    MirAndroidPlatformServerBackpressure:
+        - true
     MirAndroidPlatformServerPartialUpdates:
         - true
     LomiriInteractiveBlur:
