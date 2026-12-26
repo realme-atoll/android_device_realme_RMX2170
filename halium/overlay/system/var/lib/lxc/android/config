@@ -40,7 +40,14 @@ lxc.mount.entry = /dev/kgsl-3d0 dev/kgsl-3d0 none bind,create=file,optional 0 0
 lxc.mount.entry = /dev/null system/etc/init/surfaceflinger.rc none bind,optional 0 0
 lxc.mount.entry = /dev/null system/etc/init/bootanim.rc none bind,optional 0 0
 
+# Disable Android netd so it cannot delete host ip rules (lookup main) / break Wi-Fi & 4G routing
+lxc.mount.entry = /dev/null system/etc/init/netd.rc none bind,optional 0 0
+
 # Disable Android Java/system crash-loopers not used by Halium
 lxc.mount.entry = /dev/null system/etc/init/hw/init.zygote32.rc none bind,optional 0 0
 lxc.mount.entry = /dev/null system/etc/init/hw/init.zygote64_32.rc none bind,optional 0 0
 lxc.mount.entry = /dev/null system/etc/init/flags_health_check.rc none bind,optional 0 0
+
+# Disable vendor daemons unused/crash-looping under UT (vibrator handled by hfd-service; dataqti needs USB rmnet)
+lxc.mount.entry = /dev/null vendor/etc/init/android.hardware.vibrator@1.0-service.rc none bind,optional 0 0
+lxc.mount.entry = /dev/null vendor/etc/init/dataqti.rc none bind,optional 0 0
