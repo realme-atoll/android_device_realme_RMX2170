@@ -7,7 +7,7 @@ Wants=lxc-android-config.service
 Type=oneshot
 RemainAfterExit=yes
 TimeoutStartSec=150
-ExecStart=/etc/rmx2170-wifi.sh
+ExecStart=/usr/local/sbin/rmx2170-wifi.sh
 
 [Install]
 WantedBy=multi-user.target

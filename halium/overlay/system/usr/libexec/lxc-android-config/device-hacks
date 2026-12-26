@@ -2,4 +2,5 @@
 echo -n "/android/vendor/firmware_mnt/image" > /sys/module/firmware_class/parameters/path 2>/dev/null || true
 ip rule show 2>/dev/null | grep -q "lookup main" || ip rule add from all lookup main pref 31000 2>/dev/null || true
 ip -6 rule show 2>/dev/null | grep -q "lookup main" || ip -6 rule add from all lookup main pref 31000 2>/dev/null || true
+systemctl --no-block start rmx2170-wifi.service 2>/dev/null || true
 exit 0
