@@ -12,11 +12,6 @@ for i in $(seq 1 30); do
     sleep 1
 done
 
-# Fix camera V4L2/media permissions inside the LXC Android container (ueventd leaves them 0600 root:root)
-if lxc-info -n android -s 2>/dev/null | grep -q RUNNING; then
-    lxc-attach -n android -- sh -c 'chown system:camera /dev/media* /dev/v4l-subdev* /dev/video* 2>/dev/null || true; chmod 0660 /dev/media* /dev/v4l-subdev* /dev/video* 2>/dev/null || true' 2>/dev/null || true
-fi
-
 # Trigger Qualcomm subsystems that Android init.qcom.rc normally kicks in early-boot
 echo 1 > /sys/kernel/boot_adsp/boot 2>/dev/null || true
 echo 1 > /sys/kernel/boot_cdsp/boot 2>/dev/null || true
@@ -44,9 +39,9 @@ done
 ip rule show 2>/dev/null | grep -q "lookup main" || ip rule add from all lookup main pref 31000 2>/dev/null || true
 ip -6 rule show 2>/dev/null | grep -q "lookup main" || ip -6 rule add from all lookup main pref 31000 2>/dev/null || true
 
-# Reload sensors/camera/audio once ADSP/CDSP/NPU are ONLINE
+# Fix camera V4L2/media permissions inside the LXC Android container after ueventd settles
 if lxc-info -n android -s 2>/dev/null | grep -q RUNNING; then
-    lxc-attach -n android -- sh -c 'killall android.hardware.sensors@2.0-service.multihal android.hardware.camera.provider@2.4-service_64 2>/dev/null || true' 2>/dev/null || true
+    lxc-attach -n android -- sh -c 'chown system:camera /dev/media* /dev/v4l-subdev* /dev/video* 2>/dev/null; chmod 0660 /dev/media* /dev/v4l-subdev* /dev/video* 2>/dev/null; killall android.hardware.sensors@2.0-service.multihal android.hardware.camera.provider@2.4-service_64 2>/dev/null || true' 2>/dev/null || true
 fi
 sleep 2
 systemctl restart sensorfwd 2>/dev/null || true
