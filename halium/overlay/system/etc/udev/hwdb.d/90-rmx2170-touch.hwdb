@@ -1,0 +1,7 @@
+evdev:name:touchpanel:*
+ EVDEV_ABS_32=0:255:0:0
+ EVDEV_ABS_3a=0:255:0:0
+
+evdev:name:touchpanel*
+ EVDEV_ABS_32=0:255:0:0
+ EVDEV_ABS_3a=0:255:0:0

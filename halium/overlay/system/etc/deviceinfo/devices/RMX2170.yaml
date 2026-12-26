@@ -15,3 +15,13 @@ RMX2170:
     LomiriInteractiveBlur:
         - true
     OfonoPlugin: binder
+    CollapsedPanelHeight: 120
+    DisplayCutoutsCollapsed:
+        - 0 0 152 120
+        - 996 0 84 120
+    DisplayCutoutsCollapsedLight:
+        - 0 0 152 120
+        - 996 0 84 120
+    DisplayCutoutsExpanded:
+        - 0 0 152 160
+        - 996 0 84 160

@@ -32,9 +32,13 @@ lxc.mount.entry = proc proc proc nodev,noexec,nosuid 0 0
 lxc.mount.entry = sys sys sysfs nodev,noexec,nosuid 0 0
 lxc.mount.entry = selinuxfs sys/fs/selinux selinuxfs optional 0 0
 
-# Bind host /dev/ion and /dev/kgsl-3d0 so Android HALs get udev permissions
+# Bind host device nodes so Android HALs get udev permissions
 lxc.mount.entry = /dev/ion dev/ion none bind,create=file,optional 0 0
 lxc.mount.entry = /dev/kgsl-3d0 dev/kgsl-3d0 none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/qseecom dev/qseecom none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/adsprpc-smd dev/adsprpc-smd none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/adsprpc-smd-secure dev/adsprpc-smd-secure none bind,create=file,optional 0 0
+lxc.mount.entry = /dev/diag dev/diag none bind,create=file,optional 0 0
 
 # Disable Android 11 SurfaceFlinger so Lomiri System Compositor owns HWC2
 lxc.mount.entry = /dev/null system/etc/init/surfaceflinger.rc none bind,optional 0 0
