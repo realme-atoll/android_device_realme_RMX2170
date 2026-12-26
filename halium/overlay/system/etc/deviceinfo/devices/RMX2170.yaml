@@ -11,17 +11,17 @@ RMX2170:
     MirAndroidPlatformServerEglSync:
         - false
     MirAndroidPlatformServerPartialUpdates:
-        - false
-    LomiriInteractiveBlur:
         - true
+    LomiriInteractiveBlur:
+        - false
     OfonoPlugin: binder
-    CollapsedPanelHeight: 120
+    CollapsedPanelHeight: 108
     DisplayCutoutsCollapsed:
-        - 0 0 152 120
-        - 996 0 84 120
+        - 0 0 144 108
+        - 1036 0 44 108
     DisplayCutoutsCollapsedLight:
-        - 0 0 152 120
-        - 996 0 84 120
+        - 0 0 144 108
+        - 1036 0 44 108
     DisplayCutoutsExpanded:
-        - 0 0 152 160
-        - 996 0 84 160
+        - 0 0 144 150
+        - 1036 0 44 150

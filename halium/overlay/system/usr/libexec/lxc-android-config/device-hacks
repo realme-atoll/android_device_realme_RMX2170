@@ -1,0 +1,15 @@
+#!/bin/sh
+# Enable Wi-Fi (SM7125 / atoll qca_cld3_wlan) after cnss-daemon is running
+# Close inherited fds so systemd does not hang waiting for the background subshell.
+(
+    for i in $(seq 1 60); do
+        if [ -e /dev/wlan ] && [ -e /dev/ipa ] && [ "$(getprop init.svc.cnss-daemon 2>/dev/null)" = "running" ]; then
+            sleep 1
+            echo 1 > /dev/ipa 2>/dev/null || true
+            echo ON > /dev/wlan 2>/dev/null || true
+            exit 0
+        fi
+        sleep 0.5
+    done
+) </dev/null >/dev/null 2>&1 &
+exit 0
