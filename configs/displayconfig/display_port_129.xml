@@ -4,12 +4,6 @@
     SPDX-License-Identifier: Apache-2.0
 -->
 <displayConfiguration>
-    <lightSensor>
-        <type>qti.sensor.wise_light</type>
-    </lightSensor>
-    <screenOffSensor>
-        <type>qti.sensor.wise_light</type>
-    </screenOffSensor>
     <screenBrightnessMap>
         <point>
             <value>0.0</value>
@@ -20,4 +14,17 @@
             <nits>600.0</nits>
         </point>
     </screenBrightnessMap>
+    <highBrightnessMode enabled="true">
+        <transitionPoint>0.499878</transitionPoint>
+        <minimumLux>10000</minimumLux>
+        <timing>
+            <timeWindowSecs>1800</timeWindowSecs>
+            <timeMaxSecs>300</timeMaxSecs>
+            <timeMinSecs>60</timeMinSecs>
+        </timing>
+        <allowInLowPowerMode>false</allowInLowPowerMode>
+    </highBrightnessMode>
+    <lightSensor>
+        <type>qti.sensor.wise_light</type>
+    </lightSensor>
 </displayConfiguration>
