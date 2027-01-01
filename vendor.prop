@@ -14,3 +14,8 @@ ro.surface_flinger.wcg_composition_dataspace=143261696
 ro.vendor.fingerprint.type=optical
 ro.vendor.fingerprint.supports_gestures=false
 
+# Project
+ro.separate.soft=206B1
+
+# USB
+vendor.usb.product_string=realme 7 Pro
